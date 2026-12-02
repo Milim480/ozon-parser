@@ -22,3 +22,11 @@ check_*.py
 # копии от cleanup.py
 *.bak
 cleanup.py
+.env.*
+*.xlsx
+output/
+!tests/test_*.py
+!examples/products.csv
+!examples/result/
+!examples/result/*.csv
+!examples/result/products.xlsx

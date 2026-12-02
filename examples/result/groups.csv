@@ -1,0 +1,6 @@
+﻿field,value,products,priced,min_price,median_price,mean_price,max_price
+category,Канцелярия,3,2,240.0,295.0,295.0,350.0
+category,Свет,1,1,1199.5,1199.5,1199.5,1199.5
+brand,Пример А,1,1,1199.5,1199.5,1199.5,1199.5
+brand,Пример Б,2,2,240.0,295.0,295.0,350.0
+brand,,1,0,,,,

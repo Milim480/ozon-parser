@@ -1,5 +1,5 @@
 import re
-from utils.cleaning import clean_price
+from utils.cleaning import clean_price, rubles
 from bs4 import BeautifulSoup
 
 def get_product_cards(page_source):
@@ -79,7 +79,7 @@ def get_price(card):
 
     for text in values:
         if "₽" in text:
-            prices.append(clean_price(text))
+            prices.append(rubles(text))
         elif "%" in text:
             discount = clean_price(text)
 

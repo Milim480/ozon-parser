@@ -3,6 +3,21 @@ import time
 from utils.browser import scroll_down
 from utils.parsing import get_product_cards, get_product_url, parse_card
 
+class CollectionBlocked(Exception):
+    """The visible browser reported a challenge or access restriction."""
+
+
+def check_access(driver):
+    title = driver.title.casefold()
+    path = driver.current_url.partition("?")[0].casefold()
+    markers = ("captcha", "капча", "доступ ограничен", "access denied", "подтвердите, что вы человек")
+    headings = [element.text.casefold() for element in driver.find_elements("css selector", "h1, [role=heading]")]
+    prompts = driver.find_elements("css selector", "iframe[src*='captcha' i], input[name='captcha' i]")
+    if (any(marker in text for text in [title, *headings] for marker in markers)
+            or "/captcha" in path or "/blocked" in path or any(e.is_displayed() for e in prompts)):
+        raise CollectionBlocked("Страница проверки или ограничения доступа. Сбор остановлен.")
+
+
 def collect_feed(driver, target=None, max_seconds=None,
                  products=None, seen=None, max_rounds=1000, patience=3):
     """Лента. Если переданы products и seen, продолжает с них."""
@@ -23,6 +38,7 @@ def collect_feed(driver, target=None, max_seconds=None,
             print("Время вышло")
             break
 
+        check_access(driver)
         cards = get_product_cards(driver.page_source)
         new_count = 0
         overlap = 0

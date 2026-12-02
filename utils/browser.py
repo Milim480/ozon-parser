@@ -1,13 +1,9 @@
 from selenium import webdriver
-from selenium_stealth import stealth
 import time
 
+
 def init_webdriver():
-    driver = webdriver.Chrome()
-    stealth(driver,
-            vendor = "Google Inc.",
-            platform="Linux x86_64")
-    return driver
+    return webdriver.Chrome()
 
 
 def scroll_down(driver, deep, pixels=500, pause=0.1):

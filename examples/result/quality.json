@@ -1,0 +1,46 @@
+{
+  "input_rows": 5,
+  "missing_columns": [],
+  "missing_input": {
+    "title": 0,
+    "price": 0,
+    "old_price": 2,
+    "discount": 3,
+    "rating": 1,
+    "reviews": 1,
+    "url": 1,
+    "round": 0,
+    "parsed_at": 0,
+    "category": 0,
+    "brand": 1
+  },
+  "invalid_input": {
+    "price": 1,
+    "old_price": 0,
+    "discount": 0,
+    "rating": 1,
+    "reviews": 0,
+    "round": 0,
+    "parsed_at": 0
+  },
+  "duplicates_removed": 1,
+  "unique_rows": 4,
+  "rows_without_url": 1,
+  "current_price_above_old": 1,
+  "filtered_out": 0,
+  "output_rows": 4,
+  "missing_output": {
+    "title": 0,
+    "price": 1,
+    "old_price": 2,
+    "discount": 3,
+    "rating": 2,
+    "reviews": 1,
+    "url": 1,
+    "round": 0,
+    "parsed_at": 0,
+    "category": 0,
+    "brand": 1,
+    "price_change_rub": 2
+  }
+}
