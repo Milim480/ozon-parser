@@ -1,7 +1,8 @@
 from pathlib import Path
+import runpy
 import tempfile
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 
 import pandas as pd
 
@@ -39,3 +40,22 @@ class CollectionTest(unittest.TestCase):
             with self.assertRaises(CollectionBlocked):
                 collect_feed(self.driver("", title="Доступ ограничен"), target=1)
             scroll.assert_not_called()
+
+    def test_startup_waits_before_inspecting_page(self):
+        url = "https://example.invalid/"
+        driver = self.driver("", title="Доступ ограничен")
+        timeline = Mock()
+        timeline.attach_mock(driver.get, "navigate")
+        timeline.attach_mock(driver.find_elements, "inspect")
+        with (
+            patch("utils.browser.init_webdriver", return_value=driver),
+            patch("builtins.input", side_effect=[url, "1", "fixture"]),
+            patch("time.sleep") as wait,
+            patch("utils.collectors.collect_feed") as collect,
+        ):
+            timeline.attach_mock(wait, "wait")
+            runpy.run_path(str(Path(__file__).resolve().parents[1] / "main.py"))
+        self.assertEqual(timeline.mock_calls[:2], [call.navigate(url), call.wait(10)])
+        driver.find_elements.assert_called()
+        collect.assert_not_called()
+        driver.quit.assert_called_once_with()

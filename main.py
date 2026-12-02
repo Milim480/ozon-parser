@@ -11,8 +11,8 @@ products, seen = [], set()
 driver = init_webdriver()
 try:
     driver.get(url)
-    check_access(driver)
     time.sleep(10)  # начальная загрузка ленты
+    check_access(driver)
 
     if mode == "1":
         target = int(input("Сколько товаров собрать: "))
